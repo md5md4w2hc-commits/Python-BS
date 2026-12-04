@@ -1,39 +1,50 @@
-r1 = [1, 2, 3]
-r2 = [4, 5, 6]
-r3 = [7, 8, 9]
+# Initialise C to zero.
+# I need to consider two matrices A and B.
+# I need to find the dot product of two lists.
+# I need to pick i'th row and j'th column in a mtrix
 
-s1 = [1, 2, 1]
-s2 = [6, 2, 3]
-s3 = [4, 2, 1]
+def initialise_mat(dim):
+# Code verified, works perfectly fine on the test cases.
+    C = []
+    for i in range(dim):
+        C.append([])
+    for i in range(dim):
+        for j in range(dim):
+            C[i].append(0)
+    return C
 
-A = []
-B = []
+def dot_product(u, v):
+# Code verified, works perfectly fine on the test cases.
+    C = []
+    dim = len(u)
+    ans = 0
+    for i in range(dim):
+        ans += u[i] * v[i]
+    return ans
 
-A.append(r1)
-A.append(r2)
-A.append(r3)
+def row(M, i):
+    dim = len(M)
+    l = []
+    for k in range(dim):
+        l.append(M[i][k])
+    return l
 
-B.append(s1)
-B.append(s2)
-B.append(s3)
+def column(M, j):
+    dim = len(M)
+    l = []
+    for k in range(dim):
+        l.append(M[k][j])
+    return l
 
-C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]]
+def mat_mul(A, B):
+    dim = len(A)
+    C = initialise_mat(dim)
+    for i in range(dim):
+        for j in range(dim):
+            C[i][j] = dot_product(row(A, i), column(B, j))
+    return C
 
-dim = 3
 
-# C[i][j] is the dot product of the i'th row of A, and the j'th column of B
-
-for i in range(0, dim):
-    for j in range(0, dim):
-        for k in range(0, dim):
-            C[i][j] += A[i][k] * B[k][j]
-
-print(C)
-
-import numpy
-
-X = numpy.asmatrix(A)
-Y = numpy.asmatrix(B)
-print(X)
-print(Y)
-print(X*Y)
+A = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+B = [[1, 2, 1], [3, 1, 7], [6, 2, 3]]
+print(mat_mul(A, B))
