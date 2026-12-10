@@ -1,9 +1,13 @@
-a = [10, 20, 30, 40, 50, 60]
-b = [5, 10, 15, 20, 25, 30]
+import math
 
-sub = lambda x, y : x - y
-increment = lambda x : x + 1
+a = [25, -16, 9, 81, -100]
 
-# c = map(sub, a, b)
-c = map(increment, a)
+def square_root(n):
+    return math.sqrt(n)
+
+def is_positive(n):
+    if n >= 0:
+        return n
+
+c = map(square_root, filter(is_positive, a))
 print(list(c))
