@@ -1,9 +1,6 @@
-add = lambda x, y : x + y
-sub = lambda x, y : x - y
-mul = lambda x, y : x - y
-div = lambda x, y : x / y
+fruits = ['mango', 'apple', 'banana', 'orange', 'pineapple', 'watermelon', 'guava', 'kiwi']
 
-print(add(10, 20))
-print(sub(10, 20))
-print(mul(10, 20))
-print(div(10, 20))
+size = [5, 5, 6, 6, 9, 10, 5, 4]
+
+print(dict(zip(fruits, size)))
+print(list(zip(fruits, size)))
