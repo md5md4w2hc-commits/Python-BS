@@ -1,6 +1,9 @@
-fruits = ['mango', 'apple', 'banana', 'orange', 'pineapple', 'watermelon', 'guava', 'kiwi']
+a = [10, 20, 30, 40, 50, 60]
+b = [5, 10, 15, 20, 25, 30]
 
-size = [5, 5, 6, 6, 9, 10, 5, 4]
+sub = lambda x, y : x - y
+increment = lambda x : x + 1
 
-print(dict(zip(fruits, size)))
-print(list(zip(fruits, size)))
+# c = map(sub, a, b)
+c = map(increment, a)
+print(list(c))
